@@ -1,0 +1,40 @@
+[project]
+name = "openpi-tensorrt"
+version = "0.1.0"
+description = "JAX-to-TensorRT conversion and backend comparison utilities for Kai0/OpenPI PI0 models."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.5",
+    "ruff>=0.11.12",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["dependencies/kai0", "models", "datasets", "outputs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"openpi_tensorrt/deployment/checkpoint_export.py" = ["E402"]
+"openpi_tensorrt/scripts/build_trt_engine.py" = ["E402"]
+"openpi_tensorrt/scripts/build_trt_precision_engine.py" = ["E402"]
+"openpi_tensorrt/scripts/export_jax_to_trt.py" = ["E402"]
+"openpi_tensorrt/scripts/repair_kai0_dataset.py" = ["E402"]
+"openpi_tensorrt/scripts/run_backend_benchmark.py" = ["E402"]
+"openpi_tensorrt/scripts/run_backend_validation.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: requires CUDA/TensorRT/model artifacts",
+]
